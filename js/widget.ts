@@ -3,7 +3,7 @@ import type { RenderProps } from "@anywidget/types";
 import { select } from 'd3-selection';
 import { scaleOrdinal, schemeCategory20 } from 'd3-scale';
 // Is the import important? Not used
-import * as d3Transition from 'd3-transition';
+import {transition} from "d3-transition";
 import { format } from 'd3-format';
 
 import { sankeyLinkTitle, sankey, sankeyDiagram } from 'd3-sankey-diagram';
