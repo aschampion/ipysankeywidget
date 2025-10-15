@@ -29,6 +29,11 @@ class SankeyWidget(anywidget.AnyWidget):
     links = List([]).tag(sync=True)
     nodes = List([]).tag(sync=True)
 
+    node_width = Float(1).tag(sync=True)
+    node_area_attr = Unicode(None, allow_none=True).tag(sync=True)
+    node_min_area = Float(1).tag(sync=True)
+    node_width_attr = Unicode(None, allow_none=True).tag(sync=True)
+    node_value_attr = Unicode(None, allow_none=True).tag(sync=True)
     link_min_width = Float(1).tag(sync=True)
 
     # Layout options

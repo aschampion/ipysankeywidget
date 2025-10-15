@@ -25,6 +25,11 @@ interface WidgetModel {
 	linkLabelFormat: string;
 	linkLabelMinWidth: number;
 	node_position_attr: string | null;
+  node_width: number;
+	node_area_attr: string | null;
+  node_min_area: number;
+	node_width_attr: string | null;
+	node_value_attr: string | null;
   link_min_width: number;
 }
 
@@ -98,10 +103,28 @@ function render({ model, el }: RenderProps<WidgetModel>) {
       .groups(model.get('groups'));
     sankeyLayout
       .size([width - margins.left - margins.right, height - margins.top - margins.bottom])
+      .nodeWidth(model.get('node_width'))
       .ordering(order && order.length ? order : null)
       .rankSets(model.get('rank_sets'));
 
     alignLinkTypes(sankeyLayout, model.get('align_link_types'));
+
+    // Node values?
+    var node_value_attr = model.get('node_value_attr');
+    if (node_value_attr) {
+      diagram.nodeValue(d => d[node_value_attr]);
+    }
+    // Node widths?
+
+    var node_area_attr = model.get('node_area_attr');
+    if (node_area_attr) {
+      sankeyLayout.nodeWidthValue(d => Math.max(model.get('node_min_area'), d.data[node_area_attr] / d.value));
+    } else {
+      var node_width_attr = model.get('node_width_attr');
+      if (node_width_attr) {
+        sankeyLayout.nodeWidthValue(d => d.data[node_width_attr]);
+      }
+    }
 
     // Manual positions?
     var node_position_attr = model.get('node_position_attr');
@@ -213,7 +236,8 @@ function render({ model, el }: RenderProps<WidgetModel>) {
   // Observe and act on future changes to the attributes
   model.on('change:layout change:links change:nodes change:order change:groups change:rank_sets ' +
     'change:align_link_types change:scale change:margins change:linkLabelFormat ' +
-    'change:linkLabelMinWidth change:node_position_attr change:link_min_width' +
+    'change:linkLabelMinWidth change:node_position_attr change:node_width change:link_min_width' +
+    'change:node_value_attr change:node_width_attr change:node_area_attr change:node_min_area',
            value_changed);
 
 	el.classList.add("ipysankeywidget");
