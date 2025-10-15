@@ -25,6 +25,7 @@ interface WidgetModel {
 	linkLabelFormat: string;
 	linkLabelMinWidth: number;
 	node_position_attr: string | null;
+  link_min_width: number;
 }
 
 var _serializer = new XMLSerializer();
@@ -93,6 +94,7 @@ function render({ model, el }: RenderProps<WidgetModel>) {
     var order = model.get('order');
     diagram
       .margins(margins)
+      .linkMinWidth(d => model.get('link_min_width'))
       .groups(model.get('groups'));
     sankeyLayout
       .size([width - margins.left - margins.right, height - margins.top - margins.bottom])
@@ -211,7 +213,7 @@ function render({ model, el }: RenderProps<WidgetModel>) {
   // Observe and act on future changes to the attributes
   model.on('change:layout change:links change:nodes change:order change:groups change:rank_sets ' +
     'change:align_link_types change:scale change:margins change:linkLabelFormat ' +
-    'change:linkLabelMinWidth change:node_position_attr',
+    'change:linkLabelMinWidth change:node_position_attr change:link_min_width' +
            value_changed);
 
 	el.classList.add("ipysankeywidget");
